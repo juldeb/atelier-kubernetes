@@ -27,12 +27,12 @@
 5. Après suppression du pod, votre message « Bienvenue... » a-t-il survécu ? Pourquoi ?
    > Non puisque le nouveau pod repart d'une nouvelle image nginx donc toute modification est perdue.
 6. Pourquoi le `port-forward` a-t-il cessé de fonctionner après la suppression du pod ?
-   >Le pod à été supprimé ce qui a coupé le tunnel TCP.
+   > Le pod à été supprimé ce qui a coupé le tunnel TCP.
 
 ## Exercice 4 — Déclaratif
 
 7. Quelle différence entre `kubectl create` et `kubectl apply` ?
-   >"Create" créé l'objet et ne fonctionne pas si celui-ci existe déjà. "Apply" lui créé ou met à jour selon l'état actuel.
+   > "Create" créé l'objet et ne fonctionne pas si celui-ci existe déjà. "Apply" lui créé ou met à jour selon l'état actuel.
 8. À quoi sert le `selector` d'un Service ? Que se passe-t-il s'il ne correspond à aucun pod ?
    > Le "selector" filtre les pods qui rçoivent les le trafic. Si aucun pod ne correspond les requêtes échounet.
 
@@ -47,17 +47,17 @@ site-5649f45598-m8864   1/1     Running   0          4m40s   10.42.2.8   k3d-lab
 site-5649f45598-pvh5f   1/1     Running   0          4m55s   10.42.0.9   k3d-lab-agent-0    <none>           <none>
    ```
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
-    >Le pod avait le statut ErrImagePull puisque l'image nginx:9.99 n'existe pas sur Docker Hub. 
+    > Le pod avait le statut ErrImagePull puisque l'image nginx:9.99 n'existe pas sur Docker Hub. 
     La cause exacte s'obtient avec kubectl describe pod -l app=site .
 11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
-    >Oui, le site restait accessible. Le rolling update n'a pas pu remplacer les anciens pods, les 3 pods en nginx:1.28 continuaient de tourner et de servir le trafic.
+    > Oui, le site restait accessible. Le rolling update n'a pas pu remplacer les anciens pods, les 3 pods en nginx:1.28 continuaient de tourner et de servir le trafic.
 
 ## Exercice 6 — Portainer & Mario
 
 12. URL publique de votre Mario :
-    >
+    > https://didactic-space-guide-5ggrrv4996p634gj5-8585.app.github.dev/
 13. Retrouvez le Deployment `mario` en ligne de commande. Portainer et `kubectl` parlent-ils au même composant ? Lequel ?
-    >
+    > Oui, Portainer et kubectl parlent du même Deployment mario. Les deux accèdent à la même API Kubernetes — Portainer est juste une interface graphique par-dessus kubectl.
 
 ## Bonus (facultatif)
 
